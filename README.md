@@ -1,6 +1,6 @@
-# GA-Conv
+# GAConv
 
-Official GAConv-v2 module for **Gaussian-guided adaptive convolution for infrared small target detection** (accepted in *Science of Remote Sensing*, 2026, article 100549).
+Official GAConv module for **Gaussian-guided adaptive convolution for infrared small target detection** (accepted in *Science of Remote Sensing*, 2026, article 100549).
 
 > **Scope:** This repository releases the GAConv-v2-corrected module only. The full experiment hosts and data protocols are private. The repository supports module-level use and tests, but does not provide one-command reproduction of the paper's experiments.
 
@@ -14,20 +14,7 @@ Small infrared targets often occupy only a few pixels amid structured clutter. G
 2. **Gaussian-guided spatial modulation** blends each learned kernel with a fixed Gaussian spatial template using that sample's mixing factor. GAConv-v2 applies the resulting kernel independently to each sample, including when batch size exceeds one.
 3. **Selective Convolution Feature Fusion (SCFF)** uses channel-wise softmax weights to combine responses from multiple kernel sizes. With a single kernel size, the selection weight is necessarily one; this configuration has no effective branch selection.
 
-```mermaid
-flowchart LR
-  X[Input features] --> D[DGPL: latent mean and variance]
-  D --> A[Per-sample mixing factor]
-  D --> K[KL regularization term]
-  X --> C[Learned convolution kernels]
-  A --> G[Gaussian-guided spatial modulation]
-  C --> G
-  G --> B[Per-sample convolution branches]
-  B --> S[SCFF channel-wise fusion]
-  S --> Y[Output features]
-```
-
-This diagram summarizes the checked implementation. The manuscript's artwork is not included while its reuse terms are being checked.
+![GAConv architecture showing DGPL, Gaussian-guided convolution, and selective convolution feature fusion](assets/fig3.jpg)
 
 ## Installation
 
@@ -62,11 +49,9 @@ python -m unittest discover -s tests -v
 
 The paper's training, testing, and evaluation commands depend on private host code and are not distributed. No runnable paper-level commands are claimed here.
 
-## Experiments and data
+## Experiments
 
-The paper reports experiments on IRSTD-1K, NUDT-SIRST, SIRST-V2, and NUAA-SIRST. Obtain each dataset from its original provider and follow its license and split protocol. No dataset, annotation, checkpoint, or third-party pretrained weight is distributed here.
-
-The released v2 implementation is kept intact in `models/ga_conv.py`; its SHA-256 is `c6aa61ac63c1af6adcfe469b6657a1f78b9335a1d314bfe10a1e9241f2c533c0`. Numerical results are not repeated here because the private experiment hosts and artifacts cannot be verified from this public module alone.
+The paper reports experiments on IRSTD-1K, NUDT-SIRST, SIRST-V2, and NUAA-SIRST. For experiment configurations, training protocols, evaluation settings, and results, please refer to the paper.
 
 ## Citation
 
