@@ -2,7 +2,7 @@
 
 Official GAConv module for **Gaussian-guided adaptive convolution for infrared small target detection** (accepted in *Science of Remote Sensing*, 2026, article 100549).
 
-> **Scope:** This repository releases the GAConv-v2-corrected module only. The full experiment hosts and data protocols are private. The repository supports module-level use and tests, but does not provide one-command reproduction of the paper's experiments.
+> **Scope:** This repository provides the GAConv module, a usage example, and module-level tests.
 
 ## Introduction
 
@@ -11,7 +11,7 @@ Small infrared targets often occupy only a few pixels amid structured clutter. G
 ## Method overview
 
 1. **Dynamic Gaussian Prior Learning (DGPL)** encodes each input feature map into latent mean and log variance, samples a latent variable during training, and decodes an input-specific mixing factor. Evaluation uses the mean latent by default. The returned KL divergence remains connected to autograd.
-2. **Gaussian-guided spatial modulation** blends each learned kernel with a fixed Gaussian spatial template using that sample's mixing factor. GAConv-v2 applies the resulting kernel independently to each sample, including when batch size exceeds one.
+2. **Gaussian-guided spatial modulation** blends each learned kernel with a fixed Gaussian spatial template using that sample's mixing factor. The implementation applies the resulting kernel independently to each sample, including when batch size exceeds one.
 3. **Selective Convolution Feature Fusion (SCFF)** uses channel-wise softmax weights to combine responses from multiple kernel sizes. With a single kernel size, the selection weight is necessarily one; this configuration has no effective branch selection.
 
 ![GAConv architecture showing DGPL, Gaussian-guided convolution, and selective convolution feature fusion](assets/fig3.jpg)
@@ -41,13 +41,11 @@ loss.backward()
 print(output.shape)  # torch.Size([2, 32, 32, 32])
 ```
 
-For a minimal model integration, place `GAConv` in a PyTorch `nn.Module` like any other convolutional block and add its returned KL term to the training objective. The test suite contains a small synthetic integration example. The paper's MSHNet trainer used a KL coefficient of `3.834591677056087e-7` with a five-epoch warmup; this example uses a larger coefficient only to demonstrate the API, not to reproduce training.
+For a minimal model integration, place `GAConv` in a PyTorch `nn.Module` like any other convolutional block and add its returned KL term to the training objective. The test suite contains a small synthetic integration example.
 
 ```bash
 python -m unittest discover -s tests -v
 ```
-
-The paper's training, testing, and evaluation commands depend on private host code and are not distributed. No runnable paper-level commands are claimed here.
 
 ## Experiments
 
