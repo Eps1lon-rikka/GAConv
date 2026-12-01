@@ -70,9 +70,8 @@ The released v2 implementation is kept intact in `models/ga_conv.py`; its SHA-25
 
 ## Citation
 
-Tao Wei, Jiachen Peng, Peidong Qiao, Yangfan Zhang, Xuehao Gao, Xin Zhang, and Shijie Zhao. 鈥淕aussian-guided adaptive convolution for infrared small target detection.鈥?*Science of Remote Sensing*, 2026, article 100549. DOI pending verification.
+Tao Wei, Jiachen Peng, Peidong Qiao, Yangfan Zhang, Xuehao Gao, Xin Zhang, and Shijie Zhao. "Gaussian-guided adaptive convolution for infrared small target detection." *Science of Remote Sensing*, 2026, article 100549. DOI pending verification.
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
-

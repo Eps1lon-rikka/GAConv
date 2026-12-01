@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use GA-Conv, please cite the paper below."
+title: "Gaussian-guided adaptive convolution for infrared small target detection"
+authors:
+  - family-names: Wei
+    given-names: Tao
+  - family-names: Peng
+    given-names: Jiachen
+  - family-names: Qiao
+    given-names: Peidong
+  - family-names: Zhang
+    given-names: Yangfan
+  - family-names: Gao
+    given-names: Xuehao
+  - family-names: Zhang
+    given-names: Xin
+  - family-names: Zhao
+    given-names: Shijie
+preferred-citation:
+  type: article
+  title: "Gaussian-guided adaptive convolution for infrared small target detection"
+  authors:
+    - family-names: Wei
+      given-names: Tao
+    - family-names: Peng
+      given-names: Jiachen
+    - family-names: Qiao
+      given-names: Peidong
+    - family-names: Zhang
+      given-names: Yangfan
+    - family-names: Gao
+      given-names: Xuehao
+    - family-names: Zhang
+      given-names: Xin
+    - family-names: Zhao
+      given-names: Shijie
+  journal: Science of Remote Sensing
+  year: 2026
